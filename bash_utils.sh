@@ -299,3 +299,5 @@ och() ( # "OpenCodeHere"
 minimal() {
     env 'PS1=$ ' bash --norc
 }
+
+alias l=ls
