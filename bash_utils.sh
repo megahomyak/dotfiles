@@ -72,6 +72,13 @@ _i() {
     COMPREPLY=( $( ls -pA ~/i | grep / | grep "^$2" ) )
 }
 complete -F _i i
+a() {
+    c ~/i/homcom/contents/$1
+}
+_a() {
+    COMPREPLY=( $( ls -pA ~/i/homcom/contents/ | grep "^$2.*/$" ) )
+}
+complete -F _i i
 
 export PS1="$(
     GRAY="\[\e[37m\]"
@@ -237,12 +244,6 @@ hcd() ( # hcd - "HomCom Deploy"
     done
     python generate.py
     gcpd
-)
-
-a() (
-    mkdir -p "$1"
-    cd "$1"
-    nvim index.md
 )
 
 jupy_init() (
